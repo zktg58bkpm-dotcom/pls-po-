@@ -1,0 +1,141 @@
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff7f9;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .box {
+    background: white;
+    width: 92%;
+    max-width: 420px;
+    padding: 35px 18px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 1.8rem;
+  }
+
+  .text {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+  }
+
+  .dito-dudutan {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    min-height: 60px;
+  }
+
+  button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  #yes {
+    background: #ff6b81;
+    color: white;
+  }
+
+  #no {
+    background: #eee;
+    color: #555;
+    position: fixed;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+  }
+
+  #final {
+    display: none;
+  }
+
+  img {
+    width: 240px;
+    margin-top: 15px;
+    border-radius: 15px;
+  }
+</style>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const main = document.getElementById("main");
+  const final = document.getElementById("final");
+
+  const sad = document.getElementById("sad");
+  const happy = document.getElementById("happy");
+
+  let lines = [
+    "aray mo 😭",
+    "sige na miss",
+    "pls pls pls by sabrina carpenter",
+    "mizz na kita parang greek yogurt",
+    "sige na pls",
+    "ok fine 😔"
+  ];
+
+  let i = 0;
+  let cooldown = false;
+
+  function moveButton() {
+    if (cooldown) return;
+    cooldown = true;
+
+    if (sad.paused) {
+      sad.play().catch(() => {});
+    }
+
+    const padding = 80;
+    const x = Math.random() * (window.innerWidth - padding);
+    const y = Math.random() * (window.innerHeight - padding);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.transform = "none";
+
+    noBtn.textContent = lines[i] || "ok fine 😔";
+    i++;
+
+    setTimeout(() => {
+      cooldown = false;
+    }, 180);
+  }
+
+  noBtn.addEventListener("mouseenter", moveButton);
+
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveButton();
+  }, { passive: false });
+
+  yesBtn.onclick = () => {
+    sad.pause();
+    sad.currentTime = 0;
+
+    happy.play().catch(() => {});
+
+    main.style.display = "none";
+    final.style.display = "block";
+  };
+</script>
